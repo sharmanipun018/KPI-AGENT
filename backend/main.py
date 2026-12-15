@@ -5,9 +5,16 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from agent import run_agent
 
+
 app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-# TODO: before deploying, replace "*" with your Vercel URL
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://kpi-agent-sand.vercel.app"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 class Ask(BaseModel):
     question: str
